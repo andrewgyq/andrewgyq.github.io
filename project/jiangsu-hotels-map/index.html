@@ -4,26 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>江苏豪华酒店地图</title>
-  <meta name="description" content="江苏省豪华酒店分布地图，支持按城市筛选、搜索与查看详情。">
+  <meta name="description" content="江苏省豪华酒店分布地图，支持按城市与品牌筛选、查看详情。">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main class="layout">
     <aside class="sidebar">
-      <div class="panel search-panel">
-        <div class="search-box">
-          <span class="search-icon">⌕</span>
-          <input id="searchInput" type="search" placeholder="搜索酒店名称、地址或品牌" autocomplete="off">
-          <button id="clearSearch" class="clear-btn" type="button" title="清空搜索" hidden>×</button>
-        </div>
-      </div>
-
       <div class="panel filter-panel">
         <div class="panel-head">
           <h2>按城市筛选</h2>
           <button id="resetCity" class="link-btn" type="button">查看全部</button>
         </div>
         <div id="cityChips" class="city-chips"></div>
+      </div>
+
+      <div class="panel filter-panel">
+        <div class="panel-head">
+          <h2>按品牌筛选</h2>
+          <button id="resetBrand" class="link-btn" type="button">查看全部</button>
+        </div>
+        <div id="brandChips" class="brand-chips"></div>
       </div>
 
       <div class="panel list-panel">
@@ -73,10 +73,6 @@
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <span id="footerTime"></span>
-  </footer>
 
   <script src="vendor/echarts.min.js"></script>
   <script src="js/jiangsu-map.js"></script>

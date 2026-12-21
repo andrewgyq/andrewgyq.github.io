@@ -33,7 +33,7 @@ window.JIANGSU_HOTELS = [
  
 
   { name: '常州武进九洲喜来登酒店', city: '常州', district: '武进区', address: '', lng: 119.9300, lat: 31.6900, source: '万豪', openDate: '', stayed: false },
-  { name: '常州星河万丽酒店', city: '常州', district: '武进区', address: '酒廊-泳池', lng: 119.842102, lat: 31.684909, source: '万豪', openDate: '2022', stayed: true },
+  { name: '常州星河万丽酒店', city: '常州', district: '武进区', address: '酒廊-泳池-儿童乐园', lng: 119.842102, lat: 31.684909, source: '万豪', openDate: '2022', stayed: true },
   { name: '常州新城希尔顿酒店', city: '常州', district: '武进区', address: '', lng: 119.953742, lat: 31.707505, source: '希尔顿', openDate: '', stayed: false },
   
   { name: '常州艾美酒店', city: '常州', district: '新北区', address: '', lng: 120.010486, lat: 31.817795, source: '万豪', openDate: '', stayed: false },
@@ -60,12 +60,13 @@ window.JIANGSU_HOTELS = [
   
 
   { name: '南通万豪酒店', city: '南通', district: '崇川区', address: '酒廊-泳池', lng: 120.933136, lat: 31.964989, source: '万豪', openDate: '2022', stayed: true },
-  { name: '南通艾美酒店', city: '南通', district: '崇川区', address: '酒廊-泳池', lng: 120.835932, lat: 32.037682, source: '万豪', openDate: '2024', stayed: true },
+  { name: '南通艾美酒店', city: '南通', district: '崇川区', address: '酒廊-泳池-儿童乐园', lng: 120.835932, lat: 32.037682, source: '万豪', openDate: '2024', stayed: true },
   { name: '南通滨江洲际酒店', city: '南通', district: '崇川区', address: '', lng: 120.8700, lat: 31.9900, source: '洲际', openDate: '', stayed: false },
   { name: '南通绿洲国际皇冠假日酒店', city: '南通', district: '崇川区', address: '', lng: 120.859253, lat: 32.055146, source: '洲际', openDate: '', stayed: false },
   { name: '南通炜赋华邑酒店', city: '南通', district: '崇川区', address: '', lng: 120.951221, lat: 31.926134, source: '洲际', openDate: '', stayed: false },
     
-  { name: '南通海门希尔顿逸林酒店', city: '南通', district: '海门区', address: '', lng: 121.178340, lat: 31.864995, source: '希尔顿', openDate: '', stayed: false },
+  { name: '南通海门希尔顿逸林酒店', city: '南通', district: '海门区', address: '', lng: 121.178340, lat: 31.864995, source: '希尔顿', openDate: '2027', stayed: false },
+  { name: '中天钢铁大酒店', city: '南通', district: '海门区', address: '泳池', lng: 121.463208, lat: 32.106768, source: '其他', openDate: '2023', stayed: false },
   
   { name: '启东华邑酒店', city: '南通', district: '启东市', address: '', lng: 121.640808, lat: 31.773700, source: '洲际', openDate: '', stayed: false },
   { name: '启东皇冠假日酒店', city: '南通', district: '启东市', address: '', lng: 121.6600, lat: 31.8100, source: '洲际', openDate: '', stayed: false },
@@ -75,7 +76,7 @@ window.JIANGSU_HOTELS = [
   { name: '如皋曙光希尔顿逸林酒店', city: '南通', district: '如皋市', address: '酒廊-泳池', lng: 120.578858, lat: 32.366755, source: '希尔顿', openDate: '2023', stayed: true }
 ];
 
-/* 我家地址：以红色五角星单独标注，不参与酒店筛选与搜索 */
+/* 我家地址：以红色五角星单独标注，不参与酒店筛选 */
 window.HOME_MARKER = {
   name: '首开安澜如院',
   city: '南通',

@@ -11,7 +11,7 @@
 
   var state = {
     city: '全部',
-    keyword: '',
+    brand: '全部',
     selected: null,
     chart: null,
     cityCenters: {}
@@ -20,12 +20,12 @@
   var el = {
     map: document.getElementById('map'),
     chips: document.getElementById('cityChips'),
+    brandChips: document.getElementById('brandChips'),
     list: document.getElementById('hotelList'),
     listCount: document.getElementById('listCount'),
     empty: document.getElementById('emptyState'),
-    search: document.getElementById('searchInput'),
-    clearSearch: document.getElementById('clearSearch'),
     resetCity: document.getElementById('resetCity'),
+    resetBrand: document.getElementById('resetBrand'),
     detail: document.getElementById('detailCard'),
     detailStar: document.querySelector('.detail-star'),
     detailName: document.getElementById('detailName'),
@@ -37,8 +37,7 @@
     detailStayed: document.getElementById('detailStayed'),
     detailSource: document.getElementById('detailSource'),
     detailNav: document.getElementById('detailNav'),
-    closeDetail: document.getElementById('closeDetail'),
-    footerTime: document.getElementById('footerTime')
+    closeDetail: document.getElementById('closeDetail')
   };
 
   function normalizeCity(name) {
@@ -53,10 +52,11 @@
   function prepareData() {
     hotels.forEach(function (h, idx) {
       h.city = normalizeCity(h.city);
+      h.source = h.source || '其他';
+      h.brand = h.brand || h.source;
       h._id = idx;
       h.lng = Number(h.lng);
       h.lat = Number(h.lat);
-      h._search = [h.name, h.city, h.district, h.address, h.brand].filter(Boolean).join(' ').toLowerCase();
     });
     hotels.sort(function (a, b) {
       var d = CITY_ORDER.indexOf(a.city) - CITY_ORDER.indexOf(b.city);
@@ -73,16 +73,11 @@
   }
 
   function filteredHotels() {
-    var kw = state.keyword.trim().toLowerCase();
     return hotels.filter(function (h) {
       if (state.city !== '全部' && h.city !== state.city) return false;
-      if (kw && h._search.indexOf(kw) === -1) return false;
+      if (state.brand !== '全部' && h.source !== state.brand) return false;
       return true;
     });
-  }
-
-  function renderStats() {
-    el.footerTime.textContent = '数据整理时间：' + new Date().toLocaleDateString('zh-CN');
   }
 
   function renderChips() {
@@ -95,6 +90,24 @@
       html += '<button type="button" class="chip' + (state.city === city ? ' active' : '') + '" data-city="' + city + '">' + city + ' <span class="chip-num">' + n + '</span></button>';
     });
     el.chips.innerHTML = html;
+  }
+
+  function renderBrandChips() {
+    var counts = {};
+    var brands = [];
+    hotels.forEach(function (h) {
+      if (!counts[h.source]) brands.push(h.source);
+      counts[h.source] = (counts[h.source] || 0) + 1;
+    });
+    brands.sort(function (a, b) {
+      return counts[b] - counts[a] || a.localeCompare(b, 'zh-CN');
+    });
+
+    var html = '<button type="button" class="chip' + (state.brand === '全部' ? ' active' : '') + '" data-brand="全部">全部 <span class="chip-num">' + hotels.length + '</span></button>';
+    brands.forEach(function (brand) {
+      html += '<button type="button" class="chip' + (state.brand === brand ? ' active' : '') + '" data-brand="' + escapeHtml(brand) + '">' + escapeHtml(brand) + ' <span class="chip-num">' + counts[brand] + '</span></button>';
+    });
+    el.brandChips.innerHTML = html;
   }
 
   function renderList(list) {
@@ -388,6 +401,7 @@
     var list = filteredHotels();
     if (state.selected && list.indexOf(state.selected) === -1) state.selected = null;
     renderChips();
+    renderBrandChips();
     renderList(list);
     updateMap(list);
     if (state.selected) {
@@ -416,22 +430,19 @@
       resetMap();
     });
 
-    var timer = null;
-    el.search.addEventListener('input', function () {
-      el.clearSearch.hidden = !el.search.value;
-      clearTimeout(timer);
-      timer = setTimeout(function () {
-        state.keyword = el.search.value;
-        state.selected = null;
-        el.detail.hidden = true;
-        applyFilter();
-      }, 160);
+    el.brandChips.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) return;
+      state.brand = btn.getAttribute('data-brand');
+      state.selected = null;
+      el.detail.hidden = true;
+      applyFilter();
     });
 
-    el.clearSearch.addEventListener('click', function () {
-      el.search.value = '';
-      el.clearSearch.hidden = true;
-      state.keyword = '';
+    el.resetBrand.addEventListener('click', function () {
+      state.brand = '全部';
+      state.selected = null;
+      el.detail.hidden = true;
       applyFilter();
     });
 
@@ -466,8 +477,8 @@
 
   function init() {
     prepareData();
-    renderStats();
     renderChips();
+    renderBrandChips();
     renderList(hotels);
     initChart();
     updateMap(hotels);
