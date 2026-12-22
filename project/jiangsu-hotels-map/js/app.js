@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var CITY_ORDER = ['南京', '无锡', '常州', '苏州', '南通'];
+  var CITY_ORDER = ['无锡', '常州', '苏州', '南通'];
   var STAR_PATH = 'path://M12 2l2.9 6.2 6.8.9-4.9 4.7 1.2 6.7L12 17.3 6 20.5l1.2-6.7L2.3 9.1l6.8-.9z';
 
   var hotels = Array.isArray(window.JIANGSU_HOTELS) ? window.JIANGSU_HOTELS : [];
@@ -172,7 +172,7 @@
         map: 'jiangsuDistricts',
         roam: true,
         zoom: 1.15,
-        center: [120.17, 31.73],
+        center: [120.56, 31.73],
         scaleLimit: { min: 1, max: 12 },
         itemStyle: { areaColor: '#e9f1f8', borderColor: '#a9c4dc', borderWidth: 0.8 },
         label: {
@@ -202,10 +202,10 @@
       value: [h.lng, h.lat, 1],
       hotel: h,
       itemStyle: {
-        color: h.stayed ? '#8f98a3' : '#c9a227',
-        shadowColor: h.stayed ? 'rgba(110,120,130,.4)' : 'rgba(160,120,20,.45)'
+        color: h.stayed ? '#c9a227' : '#8f98a3',
+        shadowColor: h.stayed ? 'rgba(160,120,20,.45)' : 'rgba(110,120,130,.4)'
       },
-      emphasis: { itemStyle: { color: h.stayed ? '#6d7681' : '#8c6a10' } }
+      emphasis: { itemStyle: { color: h.stayed ? '#8c6a10' : '#6d7681' } }
     };
   }
 
@@ -219,14 +219,14 @@
       symbolOffset: [0, '-35%'],
       data: list.map(hotelDataItem),
       itemStyle: {
-        color: '#c9a227',
+        color: '#8f98a3',
         opacity: 0.92,
         shadowBlur: 6,
-        shadowColor: 'rgba(160,120,20,.45)'
+        shadowColor: 'rgba(110,120,130,.4)'
       },
       emphasis: {
         scale: 1.7,
-        itemStyle: { color: '#8c6a10', shadowBlur: 12, shadowColor: 'rgba(140,106,16,.6)' }
+        itemStyle: { color: '#6d7681', shadowBlur: 12, shadowColor: 'rgba(90,100,110,.55)' }
       },
       z: 5
     };
@@ -356,13 +356,13 @@
     if (c) {
       state.chart.setOption({ geo: { center: c, zoom: 5 } });
     } else {
-      state.chart.setOption({ geo: { center: [120.17, 31.73], zoom: 1.15 } });
+      state.chart.setOption({ geo: { center: [120.56, 31.73], zoom: 1.15 } });
     }
   }
 
   function resetMap() {
     if (!state.chart) return;
-    state.chart.setOption({ geo: { center: [120.17, 31.73], zoom: 1.15 } });
+    state.chart.setOption({ geo: { center: [120.56, 31.73], zoom: 1.15 } });
   }
 
   function selectHotel(hotel, fromMap) {
