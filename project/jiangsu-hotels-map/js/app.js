@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var CITY_ORDER = ['无锡', '常州', '苏州', '南通'];
+  var CITY_ORDER = ['无锡', '常州', '苏州', '南通', '泰州', '上海'];
   var STAR_PATH = 'path://M12 2l2.9 6.2 6.8.9-4.9 4.7 1.2 6.7L12 17.3 6 20.5l1.2-6.7L2.3 9.1l6.8-.9z';
 
   var hotels = Array.isArray(window.JIANGSU_HOTELS) ? window.JIANGSU_HOTELS : [];
@@ -12,6 +12,7 @@
   var state = {
     city: '全部',
     brand: '全部',
+    sort: 'city',
     selected: null,
     chart: null,
     cityCenters: {}
@@ -23,6 +24,7 @@
     brandChips: document.getElementById('brandChips'),
     list: document.getElementById('hotelList'),
     listCount: document.getElementById('listCount'),
+    sort: document.getElementById('sortSelect'),
     empty: document.getElementById('emptyState'),
     resetCity: document.getElementById('resetCity'),
     resetBrand: document.getElementById('resetBrand'),
@@ -72,12 +74,36 @@
     }
   }
 
+  function compareByCity(a, b) {
+    var d = CITY_ORDER.indexOf(a.city) - CITY_ORDER.indexOf(b.city);
+    return d !== 0 ? d : a.name.localeCompare(b.name, 'zh-CN');
+  }
+
+  function sortHotels(list) {
+    var result = list.slice();
+    if (state.sort === 'openDate-desc' || state.sort === 'openDate-asc') {
+      var dir = state.sort === 'openDate-desc' ? -1 : 1;
+      result.sort(function (a, b) {
+        var da = a.openDate || '';
+        var db = b.openDate || '';
+        if (!da && !db) return compareByCity(a, b);
+        if (!da) return 1;
+        if (!db) return -1;
+        if (da !== db) return da < db ? -dir : dir;
+        return compareByCity(a, b);
+      });
+    } else {
+      result.sort(compareByCity);
+    }
+    return result;
+  }
+
   function filteredHotels() {
-    return hotels.filter(function (h) {
+    return sortHotels(hotels.filter(function (h) {
       if (state.city !== '全部' && h.city !== state.city) return false;
       if (state.brand !== '全部' && h.source !== state.brand) return false;
       return true;
-    });
+    }));
   }
 
   function renderChips() {
@@ -124,6 +150,7 @@
         '<h3>' + escapeHtml(h.name) + '</h3>' +
         '<div class="item-meta"><span class="city-tag">' + escapeHtml(h.city) + '</span>' +
         (h.brand ? '<span>' + escapeHtml(h.brand) + '</span>' : '') +
+        (h.openDate ? '<span>开业：' + escapeHtml(h.openDate) + '</span>' : '') +
         (h.stayed ? '<span class="stayed-tag">住过</span>' : '') + '</div>' +
         '<p class="item-address">' + escapeHtml(h.address || '') + '</p>' +
         '</div>';
@@ -171,8 +198,8 @@
       geo: {
         map: 'jiangsuDistricts',
         roam: true,
-        zoom: 1.15,
-        center: [120.56, 31.73],
+        zoom: 1.22,
+        center: [120.62, 31.74],
         scaleLimit: { min: 1, max: 12 },
         itemStyle: { areaColor: '#e9f1f8', borderColor: '#a9c4dc', borderWidth: 0.8 },
         label: {
@@ -356,13 +383,13 @@
     if (c) {
       state.chart.setOption({ geo: { center: c, zoom: 5 } });
     } else {
-      state.chart.setOption({ geo: { center: [120.56, 31.73], zoom: 1.15 } });
+      state.chart.setOption({ geo: { center: [120.62, 31.74], zoom: 1.22 } });
     }
   }
 
   function resetMap() {
     if (!state.chart) return;
-    state.chart.setOption({ geo: { center: [120.56, 31.73], zoom: 1.15 } });
+    state.chart.setOption({ geo: { center: [120.62, 31.74], zoom: 1.22 } });
   }
 
   function selectHotel(hotel, fromMap) {
@@ -412,6 +439,11 @@
   }
 
   function bindEvents() {
+    el.sort.addEventListener('change', function () {
+      state.sort = el.sort.value;
+      applyFilter();
+    });
+
     el.chips.addEventListener('click', function (e) {
       var btn = e.target.closest('.chip');
       if (!btn) return;
@@ -479,9 +511,9 @@
     prepareData();
     renderChips();
     renderBrandChips();
-    renderList(hotels);
+    renderList(filteredHotels());
     initChart();
-    updateMap(hotels);
+    updateMap(filteredHotels());
     bindEvents();
   }
 

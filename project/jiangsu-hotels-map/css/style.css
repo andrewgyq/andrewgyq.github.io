@@ -67,7 +67,17 @@ body {
   display: inline-block; min-width: 22px; padding: 1px 6px; margin-left: 4px;
   background: #eef3f9; color: #3d6a99; border-radius: 999px; font-size: 11px; text-align: center;
 }
-.sort-note { font-size: 11px; color: #9aa8b8; }
+.sort-select {
+  font-size: 11px;
+  color: #6b7a8d;
+  border: 1px solid #dfe6ee;
+  border-radius: 6px;
+  padding: 2px 4px;
+  background: #fafbfd;
+  cursor: pointer;
+  outline: none;
+}
+.sort-select:hover, .sort-select:focus { border-color: #9bb4d0; }
 
 .hotel-list { flex: 1 1 auto; overflow-y: auto; margin: 0 -6px; padding: 0 6px; }
 .hotel-list::-webkit-scrollbar { width: 6px; }
@@ -84,7 +94,7 @@ body {
 .hotel-item:hover { background: #f6f9fc; }
 .hotel-item.active { background: #f0f5fb; border-color: #bcd0e6; }
 .hotel-item h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #243b55; line-height: 1.35; }
-.hotel-item .item-meta { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.hotel-item .item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11px; color: var(--muted); }
 .city-tag {
   background: #eef3f9; color: #3d6a99; border-radius: 4px; padding: 1px 6px; flex: 0 0 auto;
 }

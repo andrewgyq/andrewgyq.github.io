@@ -29,7 +29,11 @@
       <div class="panel list-panel">
         <div class="panel-head">
           <h2>酒店列表 <span id="listCount" class="count-badge">0</span></h2>
-          <span class="sort-note">按城市排序</span>
+          <select id="sortSelect" class="sort-select" aria-label="列表排序方式">
+            <option value="city">按城市排序</option>
+            <option value="openDate-desc">开业：最新优先</option>
+            <option value="openDate-asc">开业：最早优先</option>
+          </select>
         </div>
         <div id="hotelList" class="hotel-list" role="list"></div>
         <div id="emptyState" class="empty-state" hidden>没有匹配的酒店，换个关键词试试。</div>
