@@ -74,6 +74,29 @@
     return '¥' + Number(n || 0).toLocaleString('zh-CN', { maximumFractionDigits: 2 });
   }
 
+  function parseLocalDate(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str || '');
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return isNaN(d.getTime()) || d.getFullYear() !== Number(m[1]) || d.getMonth() !== Number(m[2]) - 1 || d.getDate() !== Number(m[3])
+      ? null : d;
+  }
+
+  function heldDays(purchaseDate) {
+    var bought = parseLocalDate(purchaseDate);
+    if (!bought) return 0;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.max(1, Math.round((today - bought) / 86400000) + 1);
+  }
+
+  function formatDailyCost(price, days) {
+    if (!days) return '—';
+    var value = Number(price || 0) / days;
+    if (value > 0 && value < 0.01) return '< ¥0.01/天';
+    return '¥' + value.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '/天';
+  }
+
   function normalizeRecord(o) {
     if (!o || typeof o !== 'object' || !o.name) return null;
     var date = String(o.purchaseDate || '');
@@ -220,6 +243,7 @@
     }
     var html = '';
     list.forEach(function (item) {
+      var days = heldDays(item.purchaseDate);
       html += '<article class="item-card" data-id="' + escapeHtml(item.id) + '">' +
         '<div class="item-top"><div>' +
           '<span class="badge">' + escapeHtml(item.category) + '</span>' +
@@ -231,7 +255,9 @@
         '<h3 class="item-name">' + escapeHtml(item.name) + '</h3>' +
         (item.brand ? '<p class="item-brand">' + escapeHtml(item.brand) + '</p>' : '') +
         '<div class="item-price">' + formatPrice(item.price) + '</div>' +
-        '<div class="item-date">买入时间：' + escapeHtml(item.purchaseDate || '未填写') + '</div>' +
+        '<div class="item-daily">日均成本 <strong>' + formatDailyCost(item.price, days) + '</strong></div>' +
+        '<div class="item-date">买入时间：' + escapeHtml(item.purchaseDate || '未填写') +
+          (days ? ' · 持有 ' + days + ' 天' : '') + '</div>' +
         (item.note ? '<p class="item-note">' + escapeHtml(item.note) + '</p>' : '') +
         '</article>';
     });

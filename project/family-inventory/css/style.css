@@ -181,6 +181,18 @@ body {
 .item-name { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; word-break: break-word; }
 .item-brand { margin: 3px 0 0; font-size: 11px; color: var(--muted); }
 .item-price { margin: 12px 0 6px; font-size: 20px; font-weight: 700; color: var(--price); }
+.item-daily {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+}
+.item-daily strong { font-weight: 600; }
 .item-date { font-size: 12px; color: #4b5563; }
 .item-note { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.45; word-break: break-word; }
 
