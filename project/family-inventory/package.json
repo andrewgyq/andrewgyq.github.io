@@ -1,0 +1,9 @@
+{
+  "name": "family-inventory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "家庭物品清单：记录衣服、鞋子、数码产品等物品的买入价格与买入时间",
+  "scripts": {
+    "start": "python -m http.server 8080"
+  }
+}
