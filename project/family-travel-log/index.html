@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家庭游行记录 · 旅途花费手账</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">游</div>
+        <div>
+          <p class="eyebrow">FAMILY TRAVEL LOG</p>
+          <h1>家庭游行记录</h1>
+          <p class="hero-sub">酒店、景点、商场与美食，把每一次出发的花费都好好收进这本手账。</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-outline-light" id="btn-new-trip">＋ 新建行程</button>
+        <button type="button" class="btn btn-coral" id="btn-new-record">＋ 记一笔花费</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="stats-grid" id="stats-grid" aria-label="总览统计"></section>
+
+    <section class="insights" aria-label="花费图表">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>分类花费占比</h2>
+          <span class="panel-hint" id="chart-scope-hint">全部行程</span>
+        </div>
+        <div class="donut-layout">
+          <div class="donut-wrap" id="donut-chart"></div>
+          <ul class="legend" id="donut-legend"></ul>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>各次行程花费</h2>
+          <span class="panel-hint">按总额排序</span>
+        </div>
+        <div class="bars" id="trip-bars"></div>
+      </div>
+    </section>
+
+    <section class="panel toolbar" aria-label="筛选与数据管理">
+      <div class="toolbar-row">
+        <label class="select-field">
+          <span>行程</span>
+          <select id="filter-trip"></select>
+        </label>
+        <div class="chip-group" id="filter-categories" role="group" aria-label="按分类筛选"></div>
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="filter-keyword" type="search" placeholder="搜索名称、地点或备注…" autocomplete="off">
+        </label>
+      </div>
+      <div class="toolbar-foot">
+        <span class="result-summary" id="result-summary"></span>
+        <div class="data-actions">
+          <button type="button" class="btn btn-link" id="btn-export">导出 JSON</button>
+          <button type="button" class="btn btn-link" id="btn-import">导入 JSON</button>
+          <button type="button" class="btn btn-link" id="btn-reset">恢复示例</button>
+          <input type="file" id="file-import" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </section>
+
+    <section id="trip-list" class="trip-list" aria-label="出行记录列表"></section>
+  </main>
+
+  <footer class="footer container">
+    <span>数据自动保存在当前浏览器本地 · 建议定期导出 JSON 备份</span>
+  </footer>
+
+  <!-- 记录弹窗 -->
+  <div class="modal-backdrop" id="record-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="record-modal-title">
+      <div class="modal-head">
+        <h3 id="record-modal-title">记一笔花费</h3>
+        <button type="button" class="icon-btn" data-close-modal="record-modal" aria-label="关闭">×</button>
+      </div>
+      <form id="record-form" class="form">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label class="field">
+            <span>所属行程 *</span>
+            <select name="tripId" id="record-trip" required></select>
+          </label>
+          <label class="field">
+            <span>分类 *</span>
+            <select name="category" id="record-category" required></select>
+          </label>
+          <label class="field field-full">
+            <span>项目名称 *</span>
+            <input name="title" required maxlength="60" placeholder="如：西湖游船、楼外楼午餐">
+          </label>
+          <label class="field">
+            <span>日期 *</span>
+            <input name="date" type="date" required>
+          </label>
+          <label class="field">
+            <span>花费金额（元）*</span>
+            <input name="amount" type="number" min="0" step="0.01" required placeholder="0.00">
+          </label>
+          <label class="field field-full">
+            <span>地点</span>
+            <input name="place" maxlength="80" placeholder="如：杭州 · 孤山路">
+          </label>
+          <label class="field field-full">
+            <span>备注</span>
+            <textarea name="note" rows="3" maxlength="300" placeholder="同行的人、印象、小贴士…"></textarea>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close-modal="record-modal">取消</button>
+          <button type="submit" class="btn btn-primary">保存记录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 行程弹窗 -->
+  <div class="modal-backdrop" id="trip-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="trip-modal-title">
+      <div class="modal-head">
+        <h3 id="trip-modal-title">新建行程</h3>
+        <button type="button" class="icon-btn" data-close-modal="trip-modal" aria-label="关闭">×</button>
+      </div>
+      <form id="trip-form" class="form">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label class="field field-full">
+            <span>行程名称 *</span>
+            <input name="title" required maxlength="60" placeholder="如：中秋 · 湖州两日游">
+          </label>
+          <label class="field">
+            <span>目的地</span>
+            <input name="destination" maxlength="60" placeholder="如：浙江 湖州">
+          </label>
+          <label class="field">
+            <span>出发日期 *</span>
+            <input name="startDate" type="date" required>
+          </label>
+          <label class="field">
+            <span>返程日期 *</span>
+            <input name="endDate" type="date" required>
+          </label>
+          <label class="field field-full">
+            <span>行程备注</span>
+            <textarea name="note" rows="2" maxlength="300" placeholder="出行成员、计划安排…"></textarea>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" data-close-modal="trip-modal">取消</button>
+          <button type="submit" class="btn btn-primary">保存行程</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
