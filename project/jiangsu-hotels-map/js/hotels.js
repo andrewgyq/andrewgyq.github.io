@@ -68,14 +68,14 @@ window.JIANGSU_HOTELS = [
   { name: '常熟龙腾希尔顿酒店', city: '苏州', district: '常熟市', address: '酒廊-泳池', lng: 120.762479, lat: 31.639918, source: '希尔顿', openDate: '2024', stayed: true },
   { name: '常熟昆承湖凯悦酒店', city: '苏州', district: '常熟市', address: '', lng: 120.768565, lat: 31.595522, source: '凯悦', openDate: '2023', stayed: false },
   
-  { name: '太仓万豪酒店', city: '苏州', district: '太仓市', address: '', lng: 121.187944, lat: 31.476256, source: '万豪', openDate: '2027', stayed: false },
+  { name: '太仓万豪酒店', city: '苏州', district: '太仓市', address: '', lng: 121.187944, lat: 31.476256, source: '万豪', openDate: '2026', stayed: false },
   { name: '苏州太仓华发雅高铂尔曼酒店', city: '苏州', district: '太仓市', address: '', lng: 121.127868, lat: 31.431955, source: '雅高', openDate: '2022', stayed: false },
   
 
   { name: '南通万豪酒店', city: '南通', district: '崇川区', address: '酒廊-泳池', lng: 120.933136, lat: 31.964989, source: '万豪', openDate: '2022', stayed: true },
   { name: '南通艾美酒店', city: '南通', district: '崇川区', address: '酒廊-泳池-儿童乐园', lng: 120.835932, lat: 32.037682, source: '万豪', openDate: '2024', stayed: true },
   { name: '南通滨江洲际酒店', city: '南通', district: '崇川区', address: '', lng: 120.8700, lat: 31.9900, source: '洲际', openDate: '2016', stayed: false },
-  { name: '南通炜赋华邑酒店', city: '南通', district: '崇川区', address: '', lng: 120.951221, lat: 31.926134, source: '洲际', openDate: '2027', stayed: false },
+  { name: '南通炜赋华邑酒店', city: '南通', district: '崇川区', address: '', lng: 120.951221, lat: 31.926134, source: '洲际', openDate: '2026', stayed: false },
     
   { name: '南通海门希尔顿逸林酒店', city: '南通', district: '海门区', address: '', lng: 121.178340, lat: 31.864995, source: '希尔顿', openDate: '2027', stayed: false },
   { name: '中天钢铁大酒店', city: '南通', district: '海门区', address: '泳池', lng: 121.463208, lat: 32.106768, source: '其他', openDate: '2023', stayed: false },

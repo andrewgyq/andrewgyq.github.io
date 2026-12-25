@@ -29,7 +29,7 @@ window.INVENTORY_SAMPLE_ITEMS = [
     "name": "黑色乐福鞋",
     "category": "鞋子",
     "brand": "ECCO",
-    "price": 1098,
+    "price": 1125,
     "purchaseDate": "2025-10-29",
     "note": "上海比斯特",
     "isSample": false
@@ -146,7 +146,7 @@ window.INVENTORY_SAMPLE_ITEMS = [
   },
   {
     "id": "07",
-    "name": "山浩皮肤衣",
+    "name": "山浩风壳",
     "category": "衣服",
     "brand": "山浩",
     "price": 400,
@@ -186,7 +186,7 @@ window.INVENTORY_SAMPLE_ITEMS = [
   },
   {
     "id": "11",
-    "name": "巴塔R1",
+    "name": "巴塔R1抓绒",
     "category": "衣服",
     "brand": "巴塔",
     "price": 800,
@@ -196,7 +196,7 @@ window.INVENTORY_SAMPLE_ITEMS = [
   },
   {
     "id": "12",
-    "name": "巴塔冲锋衣",
+    "name": "巴塔女冲锋衣",
     "category": "衣服",
     "brand": "巴塔",
     "price": 980,
@@ -216,7 +216,7 @@ window.INVENTORY_SAMPLE_ITEMS = [
   },
   {
     "id": "14",
-    "name": "巴塔马甲",
+    "name": "巴塔抓绒马甲",
     "category": "衣服",
     "brand": "巴塔",
     "price": 799,
@@ -226,7 +226,7 @@ window.INVENTORY_SAMPLE_ITEMS = [
   },
   {
     "id": "15",
-    "name": "巴塔冲锋衣",
+    "name": "巴塔男冲锋衣",
     "category": "衣服",
     "brand": "巴塔",
     "price": 1000,
@@ -236,7 +236,7 @@ window.INVENTORY_SAMPLE_ITEMS = [
   },
   {
     "id": "16",
-    "name": "巴塔抓绒",
+    "name": "巴塔抓绒套头",
     "category": "衣服",
     "brand": "巴塔",
     "price": 588,
@@ -292,6 +292,56 @@ window.INVENTORY_SAMPLE_ITEMS = [
     "price": 1300,
     "purchaseDate": "2024-02-03",
     "note": "上海ITC",
+    "isSample": false
+  },
+  {
+    "id": "29",
+    "name": "LV SPEEDY 25",
+    "category": "包包",
+    "brand": "LV",
+    "price": 11900,
+    "purchaseDate": "2025-04-21",
+    "note": "南通二奢店",
+    "isSample": false
+  },
+  {
+    "id": "30",
+    "name": "富士相机 XF10",
+    "category": "数码产品",
+    "brand": "富士",
+    "price": 3499,
+    "purchaseDate": "2018-08-24",
+    "note": "京东",
+    "isSample": false
+  },
+  {
+    "id": "31",
+    "name": "加拿大鹅马甲",
+    "category": "衣服",
+    "brand": "加拿大鹅",
+    "price": 2394,
+    "purchaseDate": "2026-03-08",
+    "note": "京东",
+    "isSample": false
+  },
+  {
+    "id": "32",
+    "name": "始祖鸟风壳",
+    "category": "衣服",
+    "brand": "始祖鸟",
+    "price": 1003,
+    "purchaseDate": "2020-07-03",
+    "note": "淘宝",
+    "isSample": false
+  },
+  {
+    "id": "33",
+    "name": "NIKE羽绒服",
+    "category": "衣服",
+    "brand": "NIKE",
+    "price": 678,
+    "purchaseDate": "2023-01-04",
+    "note": "南通实体店",
     "isSample": false
   }
 ];
